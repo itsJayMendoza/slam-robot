@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Laptop (Jazzy) RViz for navigation: the saved map, costmaps, the planned path, the live scan and the
 # robot. "2D Pose Estimate" sets where the robot is, "2D Goal Pose" sends it somewhere.
+# Patrol: "Publish Point" adds route points; the Patrol window starts/stops/loops the route.
 # Start on the Pi first:  ros2 launch slam_robot_bringup navigation.launch.py
 # The robot model's meshes are package:// paths; the laptop does not build the Humble packages, so a
 # throwaway ament index pointing at src/slam_robot_description lets RViz find them.
@@ -14,4 +15,7 @@ ln -s "$ROOT/src/slam_robot_description" "$PREFIX/share/slam_robot_description"
 source /opt/ros/jazzy/setup.bash
 export AMENT_PREFIX_PATH="$PREFIX:$AMENT_PREFIX_PATH"
 export ROS_DOMAIN_ID=42
+python3 "$ROOT/scripts/patrol_panel.py" &
+PANEL=$!
+trap 'kill $PANEL 2>/dev/null; rm -rf "$PREFIX"' EXIT
 rviz2 -d "$ROOT/rviz/navigation.rviz" "$@"

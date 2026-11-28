@@ -20,5 +20,6 @@
   <exec_depend>nav2_amcl</exec_depend>
   <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend>
   <exec_depend>slam_robot_imu</exec_depend>
+  <exec_depend>slam_robot_waypoints</exec_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>

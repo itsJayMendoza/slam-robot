@@ -67,6 +67,15 @@ Visualization Manager:
         Reliability Policy: Reliable
       Shape: Arrow
       Color: 60; 220; 120
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Patrol route
+      Enabled: true
+      Topic:
+        Value: /patrol/markers
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
     - Class: rviz_default_plugins/LaserScan
       Name: LaserScan
       Enabled: true
@@ -102,6 +111,10 @@ Visualization Manager:
     - Class: rviz_default_plugins/SetInitialPose
       Topic:
         Value: /initialpose
+    - Class: rviz_default_plugins/PublishPoint
+      Single click: true
+      Topic:
+        Value: /clicked_point
     - Class: rviz_default_plugins/SetGoal
       Topic:
         Value: /goal_pose
