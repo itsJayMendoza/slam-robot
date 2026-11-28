@@ -2,7 +2,8 @@
 
     ros2 run slam_robot_waypoints patrol        (navigation.launch.py starts it)
 
-In:  /clicked_point (RViz "Publish Point")  adds a point
+In:  /patrol/add_pose (RViz "2D Goal Pose" arrow, PoseStamped)  adds a point with that heading
+     /clicked_point (RViz "Publish Point")  adds a point without a heading
      /patrol/command (std_msgs/String)      start | stop | undo | clear | loop_on | loop_off
      /amcl_pose                             where the robot is (heading toward the first point)
 Out: /patrol/status (String), /patrol/markers (MarkerArray), NavigateToPose goals to Nav2.
@@ -41,6 +42,7 @@ class Patrol(Node):
         self.nav = ActionClient(self, NavigateToPose, "navigate_to_pose")
         self.status_pub = self.create_publisher(String, "patrol/status", LATCHED)
         self.marker_pub = self.create_publisher(MarkerArray, "patrol/markers", LATCHED)
+        self.create_subscription(PoseStamped, "patrol/add_pose", self.on_pose_click, 10)
         self.create_subscription(PointStamped, "clicked_point", self.on_point, 10)
         self.create_subscription(String, "patrol/command", self.on_command, 10)
         self.create_subscription(PoseWithCovarianceStamped, "amcl_pose", self.on_pose, 10)
@@ -50,12 +52,24 @@ class Patrol(Node):
     def on_pose(self, msg):
         self.robot_xy = (msg.pose.pose.position.x, msg.pose.pose.position.y)
 
+    def in_map(self, msg):
+        if msg.header.frame_id in ("map", "/map"):
+            return True
+        self.get_logger().warn(f"point in frame {msg.header.frame_id!r} ignored (set Fixed Frame to map)")
+        return False
+
     def on_point(self, msg):
-        if msg.header.frame_id not in ("map", "/map"):
-            self.get_logger().warn(f"point in frame {msg.header.frame_id!r} ignored (set Fixed Frame to map)")
-            return
-        self.route.add(msg.point.x, msg.point.y)
-        self.changed(f"point {len(self.route.points)} added ({msg.point.x:.2f}, {msg.point.y:.2f})")
+        if self.in_map(msg):
+            self.route.add(msg.point.x, msg.point.y)
+            self.changed(f"point {len(self.route.points)} added ({msg.point.x:.2f}, {msg.point.y:.2f})")
+
+    def on_pose_click(self, msg):
+        if self.in_map(msg):
+            p, q = msg.pose.position, msg.pose.orientation
+            yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+            self.route.add(p.x, p.y, yaw)
+            self.changed(f"point {len(self.route.points)} added ({p.x:.2f}, {p.y:.2f}, "
+                         f"{math.degrees(yaw):.0f} deg)")
 
     def on_command(self, msg):
         cmd = msg.data.strip().lower()
@@ -79,7 +93,7 @@ class Patrol(Node):
     # ---- driving ------------------------------------------------------------------------
     def start(self):
         if not self.route.points:
-            self.publish("no points: add some with Publish Point")
+            self.publish("no points: drag arrows with 2D Goal Pose in RViz")
             return
         if self.running:
             return
@@ -102,7 +116,7 @@ class Patrol(Node):
 
     def send(self):
         i = self.route.index
-        x, y = self.route.points[i]
+        x, y, _ = self.route.points[i]
         yaw = self.route.heading(i, self.robot_xy)
         goal = NavigateToPose.Goal()
         goal.pose = PoseStamped()
@@ -178,14 +192,21 @@ class Patrol(Node):
             line = marker(0, Marker.LINE_STRIP, "route")
             line.scale.x = 0.02
             line.color.r, line.color.g, line.color.b, line.color.a = 1.0, 0.8, 0.2, 0.9
-            line.points = [Point(x=x, y=y, z=0.02) for x, y in pts]
+            line.points = [Point(x=p[0], y=p[1], z=0.02) for p in pts]
             if self.route.loop:
                 line.points.append(line.points[0])
             out.markers.append(line)
-        for i, (x, y) in enumerate(pts):
-            dot = marker(i, Marker.SPHERE, "points")
+        for i, (x, y, _) in enumerate(pts):
+            # arrow in the heading the robot will arrive with
+            yaw = self.route.heading(i, self.robot_xy) if (i > 0 or pts[i][2] is not None) else None
+            if yaw is None:
+                dot = marker(i, Marker.SPHERE, "points")
+                dot.scale.x = dot.scale.y = dot.scale.z = 0.12
+            else:
+                dot = marker(i, Marker.ARROW, "points")
+                dot.scale.x, dot.scale.y, dot.scale.z = 0.25, 0.05, 0.05
+                dot.pose.orientation.z, dot.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
             dot.pose.position.x, dot.pose.position.y, dot.pose.position.z = x, y, 0.03
-            dot.scale.x = dot.scale.y = dot.scale.z = 0.12
             nxt = self.running and i == self.route.index
             dot.color.r, dot.color.g, dot.color.b, dot.color.a = (
                 (0.2, 0.9, 0.3, 1.0) if nxt else (1.0, 0.8, 0.2, 1.0))

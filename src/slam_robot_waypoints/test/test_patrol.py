@@ -33,7 +33,7 @@ def test_undo_clear_and_save_load(tmp_path):
     r = Route([(0, 0), (1, 2)], loop=True)
     r.add(3, 4)
     r.undo()
-    assert r.points == [(0.0, 0.0), (1.0, 2.0)]
+    assert r.points == [(0.0, 0.0, None), (1.0, 2.0, None)]
     path = tmp_path / "sub" / "route.yaml"
     r.save(str(path))
     back = Route.load(str(path))
@@ -41,3 +41,12 @@ def test_undo_clear_and_save_load(tmp_path):
     r.clear()
     assert r.points == [] and r.index == 0
     assert Route.load(str(tmp_path / "missing.yaml")).points == []
+
+
+def test_dragged_heading_wins_and_survives_save(tmp_path):
+    r = Route([(0, 0), (1, 0, 2.0)])
+    assert r.heading(1) == 2.0
+    r.add(2, 2, -1.5)
+    path = str(tmp_path / "route.yaml")
+    r.save(path)
+    assert Route.load(path).points == [(0.0, 0.0, None), (1.0, 0.0, 2.0), (2.0, 2.0, -1.5)]

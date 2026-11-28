@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Laptop control window for the robot's patrol node (slam_robot_waypoints patrol).
 
-Add points in RViz with "Publish Point" (click on the map), then Start here. Loop repeats the route
-until Stop. Talks to the robot only through std_msgs/String, so this Jazzy window works with the
-Humble robot. Started by scripts/view_navigation.sh.
+Add points in RViz with "2D Goal Pose" (click and drag an arrow on the map), then Start here.
+Loop repeats the route until Stop. Talks to the robot only through std_msgs/String, so this Jazzy
+window works with the Humble robot. Started by scripts/view_navigation.sh.
 """
 import threading
 import tkinter as tk
@@ -25,7 +25,7 @@ class Panel:
         self.root.title("Patrol")
         self.root.attributes("-topmost", True)
         pad = {"padx": 4, "pady": 4}
-        tk.Label(self.root, text="Add points in RViz: \"Publish Point\", then click the map",
+        tk.Label(self.root, text="Add points in RViz: \"2D Goal Pose\", click and drag an arrow",
                  fg="#555").grid(row=0, column=0, columnspan=4, **pad)
         buttons = [("Start", "start", "#2e7d32"), ("Stop", "stop", "#c62828"),
                    ("Undo last", "undo", None), ("Clear all", "clear", None)]

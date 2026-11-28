@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Laptop (Jazzy) RViz for navigation: the saved map, costmaps, the planned path, the live scan and the
-# robot. "2D Pose Estimate" sets where the robot is, "2D Goal Pose" sends it somewhere.
-# Patrol: "Publish Point" adds route points; the Patrol window starts/stops/loops the route.
+# robot. "2D Pose Estimate" sets where the robot is; "2D Goal Pose" adds a patrol point (the arrow is
+# the heading on arrival); the Patrol window starts/stops/loops the route (one point = one goal).
 # Start on the Pi first:  ros2 launch slam_robot_bringup navigation.launch.py
 # The robot model's meshes are package:// paths; the laptop does not build the Humble packages, so a
 # throwaway ament index pointing at src/slam_robot_description lets RViz find them.
