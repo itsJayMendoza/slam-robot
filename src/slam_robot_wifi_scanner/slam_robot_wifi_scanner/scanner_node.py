@@ -87,6 +87,8 @@ class WifiScannerNode(Node):
     def _raw_msg(r, rejected):
         m = RawReading()
         m.t_unix, m.bssid, m.ssid, m.channel = float(r.t_unix), r.bssid, r.ssid, int(r.channel or 0)
+        m.tuned_channel = int(r.tuned_channel or 0)
+        m.encryption = r.encryption or ""
         m.rssi_dbm = NAN if r.rssi_dbm is None else float(r.rssi_dbm)
         m.noise_valid = r.noise_dbm is not None and r.noise_dbm != 0
         m.noise_dbm = float(r.noise_dbm) if m.noise_valid else NAN

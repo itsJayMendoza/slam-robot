@@ -32,7 +32,7 @@ Last updated: 2026-11-18.
 - [ ] Repeatability: 3 back-to-back scans without moving anything; on-channel means should agree within a couple of dB
 - [ ] Check which APs broadcast the BSS Load IE (channel utilization)
 - [ ] Noise-floor test in several rooms (confirm the field is always absent)
-- [ ] Monitor-mode setup at boot (systemd unit; never touch `wlan0`)
+- [~] Monitor-mode setup at boot (systemd unit; never touch `wlan0`): `scripts/setup_scanner_pi.sh` (also gives a python3 copy and `iw` only the capture capabilities, so the scanner runs in the ROS launch without root); not yet run on the Pi
 - [ ] udev rule: no USB autosuspend for the T3U (and later the LiDAR and ESP32)
 - [ ] Antenna mast at 0.7-1.2 m, USB 2.0 extension cable, antenna orientation fixed
 - [ ] Optional: RTL-SDR as a separate noise-floor sensor
@@ -70,19 +70,19 @@ Last updated: 2026-11-18.
 - [ ] Document that the X3 is the LiDAR used (the thesis text names the LD06)
 
 ## 6. Navigation
-- [~] Nav2 tuned for a small differential robot at low speed: `nav2.yaml` (Regulated Pure Pursuit at 0.10 m/s, turns on the spot at 0.4 rad/s so the lidar keeps up, NavFn planner, 0.16 x 0.22 m footprint, 0.25 m inflation, 10 cm / 14 deg goal tolerance), `navigation.launch.py` (robot + nav2_bringup), laptop viewer `scripts/view_navigation.sh` + `rviz/navigation.rviz` (2D Pose Estimate, 2D Goal Pose). Docker test on the room1_run2 map with the mock base and a lidar simulated from the map: goal in the main room reached (7 cm from the goal), return to start reached; a goal past the cluster of small obstacles (likely chair or table legs) in the side area was refused as blocked (15 cm gaps). Patrol: `patrol` node (slam_robot_waypoints, started by `navigation.launch.py`) drives points clicked in RViz (Publish Point) in order or in a loop, controlled from a laptop Patrol window (Start / Stop / Undo / Clear / Loop) over plain std_msgs so the Jazzy laptop works with the Humble robot; route saved to `~/maps/patrol_route.yaml`. Docker test: 3 points, 2 full loops, stop, resume, then finished with loop off, no point missed. Tight spaces: exact footprint, no padding, 2.5 cm costmaps, steep inflation; Docker test through a wall gap: 35 cm passes 3 of 3 (3-4 cm to spare each side), 30 cm 2 of 3; 40 cm was the limit before. Still to do on the robot
-- [~] Localization on the saved map: AMCL (likelihood field, initial pose = where mapping started). Replay of the second mapping run's recording against its map: AMCL vs slam_toolbox median 3 cm, 95% 12 cm, max 15 cm; heading median 1.5 deg, max 10 deg (during turns). In the simulated drive AMCL stayed within 4-5 cm of the true pose. Still to do on the robot
+- [~] Nav2 tuned for a small differential robot at low speed: `nav2.yaml` (Regulated Pure Pursuit at 0.10 m/s, turns on the spot at 0.4 rad/s so the lidar keeps up, NavFn planner, 0.16 x 0.22 m footprint, 0.25 m inflation, 10 cm / 14 deg goal tolerance), `navigation.launch.py` (robot + nav2_bringup), laptop viewer `scripts/view_navigation.sh` + `rviz/navigation.rviz` (2D Pose Estimate, 2D Goal Pose). Docker test on the room1_run2 map with the mock base and a lidar simulated from the map: goal in the main room reached (7 cm from the goal), return to start reached; a goal past the cluster of small obstacles (likely chair or table legs) in the side area was refused as blocked (15 cm gaps). Patrol: `patrol` node (slam_robot_waypoints, started by `navigation.launch.py`) drives points clicked in RViz (Publish Point) in order or in a loop, controlled from a laptop Patrol window (Start / Stop / Undo / Clear / Loop) over plain std_msgs so the Jazzy laptop works with the Humble robot; route saved to `~/maps/patrol_route.yaml`. Docker test: 3 points, 2 full loops, stop, resume, then finished with loop off, no point missed. Tight spaces: exact footprint, no padding, 2.5 cm costmaps, steep inflation; Docker test through a wall gap: 35 cm passes 3 of 3 (3-4 cm to spare each side), 30 cm 2 of 3; 40 cm was the limit before. On the robot: goals and multi-point patrol with Loop work from the laptop (2026-11-28); tight-gap test on the robot still to do
+- [~] Localization on the saved map: AMCL (likelihood field, initial pose = where mapping started). Replay of the second mapping run's recording against its map: AMCL vs slam_toolbox median 3 cm, 95% 12 cm, max 15 cm; heading median 1.5 deg, max 10 deg (during turns). In the simulated drive AMCL stayed within 4-5 cm of the true pose. On the robot: localizes on room1_run2 from the start mark and holds during patrols
 - [ ] Reliable goal reaching; stop and settle behavior
 
 ## 7. Survey logic
 - [~] `slam_robot_waypoints` (lattice, clearance, connectivity, lawnmower, JSON/CSV, map loader, CLI): 23 tests pass
 - [~] `slam_robot_interfaces` (ScanAtWaypoint action, ApReading, RawReading)
-- [ ] `slam_robot_survey_manager`: state machine (IDLE to DONE), goToPose loop, settle check, scan action call, retry once then skip, inaccessible marking
-- [ ] Run folder: `raw_readings.csv`, `waypoint_avg.csv`, `run_meta.json`, map, waypoint list
-- [ ] `/survey_status` topic (waypoint index, total, last RSSI, ETA)
-- [ ] Total survey completion time recorded per run
-- [ ] Repeat-run support (reload the same waypoint set)
-- [ ] Test the manager with a mock scanner and mock Nav2 before the real robot
+- [~] `slam_robot_survey_manager`: state machine (IDLE, NAVIGATING, SETTLING, SCANNING, PAUSED, DONE), NavigateToPose per waypoint, settle check (odometry still for 1 s, 8 s timeout), ScanAtWaypoint call, retry once then inaccessible, Pause / Resume / Stop; points from `generate_waypoints` on the saved map (start = map origin, so the same map and spacing give the same points) or a saved waypoint file; `survey.launch.py` (navigation + scanner + manager), laptop `scripts/view_survey.sh` (RViz + Survey window: spacing, dwell, label, Plan / Start / Pause / Resume / Stop); 9 tests. Docker test with the mock base, map-raycast lidar and a stand-in scanner: 14 points at 0.5 m on room1_run2, pause and resume mid-way, all scanned, 248 s, stops within 11 cm of the plan; `postprocess` read the session unchanged (off-channel frames removed, IDW for every network). Still to do on the robot
+- [~] Run folder: the walk-survey session format (`records.json` one record per beacon with the localized pose, `waypoints.json`, `notification.json`), plus `survey_meta.json` (settings, per-stop status, attempts, actual pose, notes, completion time), `plan/` (waypoints.json/.csv to repeat the run) and `map/`; per-waypoint averages come from `postprocess` (merged.json) instead of a separate `waypoint_avg.csv`
+- [x] `/survey/status` (state, point N of total, scanned / inaccessible counts, scan progress, ETA, last stop's strongest network) and `/survey/markers` (stops coloured by status)
+- [x] Total survey completion time recorded per run (`survey_meta.json` `completion_time_s`: first arrival to last scan)
+- [~] Repeat-run support: `survey.launch.py waypoints:=~/sessions/<old>/plan/waypoints.json`, or the same map + spacing (deterministic)
+- [x] Test the manager with a mock scanner and mock Nav2 before the real robot (Docker, see above)
 
 ## 8. Post-processing
 - [~] `slam_robot_interpolation` (IDW, Ordinary Kriging, variance, holdout, k-fold, thinning, metrics, per-AP table, gap finder): 34 tests pass

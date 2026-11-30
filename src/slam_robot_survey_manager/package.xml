@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>slam_robot_survey_manager</name>
+  <version>0.1.0</version>
+  <description>Stop-and-scan WiFi survey: drive to each waypoint with Nav2, settle, scan, log a session</description>
+  <maintainer email="dev@slam-robot.local">slam-robot</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>slam_robot_interfaces</exec_depend>
+  <exec_depend>slam_robot_waypoints</exec_depend>
+  <exec_depend>slam_robot_wifi_scanner</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
