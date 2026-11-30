@@ -1,4 +1,5 @@
 """Load a saved map (nav2 map_server .yaml + .pgm/.png) into a numpy occupancy grid."""
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -59,6 +60,13 @@ def load_map_yaml(yaml_path) -> OccGrid:
     occ = (255.0 - image) / 255.0 if not meta.get("negate", 0) else image / 255.0
     occ_t = float(meta.get("occupied_thresh", 0.65))
     free_t = float(meta.get("free_thresh", 0.196))
+    if meta.get("mode", "trinary") == "trinary" and (255.0 - 205.0) / 255.0 < free_t \
+            and (image == 205).any():
+        # Humble's map_saver_cli writes free_thresh 0.25 by default, but saves unknown space as
+        # 205 (occupancy 0.196): read back, unknown becomes free floor, here and in Nav2's
+        # map_server alike. Save maps with --free 0.196, or fix the yaml.
+        warnings.warn(f"{yaml_path}: free_thresh {free_t} makes unknown space (205) read as free; "
+                      "set free_thresh: 0.196 in the yaml", stacklevel=2)
     data = np.full(image.shape, UNKNOWN, dtype=np.int8)
     data[occ < free_t] = FREE
     data[occ > occ_t] = OCCUPIED

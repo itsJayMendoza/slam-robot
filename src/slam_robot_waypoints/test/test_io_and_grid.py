@@ -59,3 +59,19 @@ def test_pgm_end_to_end_with_generator(tmp_path):
     g = load_map_yaml(_write_map(tmp_path, px))
     wps = generate_waypoints(g, 1.0, 0.25)
     assert len(wps) > 20
+
+
+def test_unknown_space_with_humble_saver_threshold_warns(tmp_path):
+    """Humble's map_saver_cli default free_thresh 0.25 reads its own unknown pixels (205) as free."""
+    import warnings
+    from slam_robot_waypoints.grid import UNKNOWN, load_map_yaml
+    (tmp_path / "m.pgm").write_bytes(b"P5\n2 1\n255\n" + bytes([254, 205]))
+    for thresh, expect_warning, expect_unknown in ((0.25, True, False), (0.196, False, True)):
+        (tmp_path / "m.yaml").write_text(f"image: m.pgm\nmode: trinary\nresolution: 0.05\n"
+                                         f"origin: [0, 0, 0]\nnegate: 0\noccupied_thresh: 0.65\n"
+                                         f"free_thresh: {thresh}\n")
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            g = load_map_yaml(tmp_path / "m.yaml")
+        assert bool(w) == expect_warning
+        assert (g.data[0, 1] == UNKNOWN) == expect_unknown

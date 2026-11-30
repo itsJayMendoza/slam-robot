@@ -20,5 +20,6 @@ setup(
     entry_points={"console_scripts": [
         "postprocess = slam_robot_postprocess.pipeline:main",
         "heatmap_preview = slam_robot_postprocess.preview:main",
+        "experiments = slam_robot_postprocess.experiments:main",
     ]},
 )

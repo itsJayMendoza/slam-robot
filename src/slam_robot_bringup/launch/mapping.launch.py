@@ -2,7 +2,10 @@
 
     ros2 launch slam_robot_bringup mapping.launch.py          # on the Pi, ~/ydlidar_ws sourced
     (laptop) scripts/view_mapping.sh                          # watch the map grow
-    ros2 run nav2_map_server map_saver_cli -f ~/maps/<name>   # save it (.pgm + .yaml)
+    ros2 run nav2_map_server map_saver_cli -f ~/maps/<name> --free 0.196   # save it (.pgm + .yaml)
+
+--free 0.196 matters: the saver's default (0.25) makes the unknown space it writes (205) load back
+as free floor, so Nav2 would plan, and the survey would place points, outside the mapped area.
 
 Keep the robot still for the first 3 s (IMU calibration), then drive slowly with teleop.
 """

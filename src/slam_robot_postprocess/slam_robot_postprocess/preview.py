@@ -5,7 +5,8 @@
 
 Two panels on one colour scale: the chosen network, and the all-networks view (strongest network
 per cell). Cells further than --extrap metres from every measured spot are faded and hatched,
-because their values are extrapolated rather than measured.
+because their values are extrapolated rather than measured. The view is cropped to the mapped
+floor around the measured spots (--margin), so a SLAM map's unexplored surroundings stay out.
 """
 import argparse
 import json
@@ -34,12 +35,26 @@ def free_bbox(map_yaml):
             occ.origin_x + (cols.max() + 1) * r, occ.origin_y + (rows.max() + 1) * r)
 
 
-def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None, title=None):
+def view_box(free, ox, oy, cell, px, py, margin):
+    """Crop box (x0, x1, y0, y1): the free cells within `margin` of the measured spots' bounding
+    box, plus the margin (the floor near the survey, not the whole map)."""
+    bx0, bx1, by0, by1 = px.min() - margin, px.max() + margin, py.min() - margin, py.max() + margin
+    j, i = np.nonzero(free)
+    cx, cy = ox + (i + 0.5) * cell, oy + (j + 0.5) * cell
+    near = (cx >= bx0) & (cx <= bx1) & (cy >= by0) & (cy <= by1)
+    if near.any():
+        bx0, bx1 = min(bx0, cx[near].min() - cell), max(bx1, cx[near].max() + cell)
+        by0, by1 = min(by0, cy[near].min() - cell), max(by1, cy[near].max() + cell)
+    return bx0, bx1, by0, by1
+
+
+def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None, title=None,
+           margin_m=0.75):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap, ListedColormap
-    from matplotlib.patches import Patch, Rectangle
+    from matplotlib.patches import Patch
 
     d = Path(processed)
     load = lambda n: json.loads((d / n).read_text())
@@ -68,47 +83,51 @@ def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None
     finite = np.concatenate([one[np.isfinite(one)], allv[np.isfinite(allv)]])
     vmin = vmin if vmin is not None else 5 * np.floor(finite.min() / 5)
     vmax = vmax if vmax is not None else 5 * np.ceil(finite.max() / 5)
-    x0, y0, x1, y1 = free_bbox(map_yaml)
+    vx0, vx1, vy0, vy1 = view_box(free, ox, oy, C, px, py, margin_m)
 
     plt.rcParams.update({"hatch.color": INK2, "hatch.linewidth": 0.6, "font.size": 10,
                          "text.color": INK, "axes.labelcolor": INK2, "xtick.color": MUTED,
                          "ytick.color": MUTED, "axes.edgecolor": WALL})
     cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 7.6), facecolor=SURF, constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 6.2), facecolor=SURF, constrained_layout=True)
+    names = alldoc["networks"]
+    hatch_mask = np.where(extrap, 1.0, np.nan)
     for ax, v, label in ((axes[0], one, network), (axes[1], allv, "All networks (strongest at each cell)")):
-        ax.set_facecolor(WALL)
-        room = Rectangle((x0, y0), x1 - x0, y1 - y0, transform=ax.transData)
+        ax.set_facecolor(WALL)                   # walls, unknown space and off-map: not floor
         im = ax.imshow(v, extent=extent, origin="lower", cmap=cmap, vmin=vmin, vmax=vmax,
                        interpolation="nearest")
-        im.set_clip_path(room)
-        veil = ax.imshow(np.where(extrap, 1.0, np.nan), extent=extent, origin="lower",
-                         cmap=ListedColormap([SURF]), alpha=0.55, interpolation="nearest")
-        veil.set_clip_path(room)
-        h = ax.contourf(gx, gy, extrap.astype(float), levels=[0.5, 1.5], colors="none", hatches=["//"])
-        h.set_clip_path(room)
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=INK2, lw=1.0, zorder=2))
-        ax.scatter(px, py, s=60, color=INK, edgecolors=SURF, linewidths=2, zorder=3)
+        ax.imshow(hatch_mask, extent=extent, origin="lower", cmap=ListedColormap([SURF]), alpha=0.55,
+                  interpolation="nearest")
+        ax.contourf(gx, gy, extrap.astype(float), levels=[0.5, 1.5], colors="none", hatches=["//"])
+        ax.scatter(px, py, s=46, color=INK, edgecolors=SURF, linewidths=1.6, zorder=3)
         ax.set_title(label, loc="left", fontsize=11, color=INK, pad=8)
         ax.set_xlabel("x (m)"); ax.set_ylabel("y (m)")
-        ax.set_xlim(extent[0], extent[1]); ax.set_ylim(extent[2], extent[3]); ax.set_aspect("equal")
-    box = dict(boxstyle="round,pad=0.2", fc=SURF, ec="none", alpha=0.85)
-    names = alldoc["networks"]
+        ax.set_xlim(vx0, vx1); ax.set_ylim(vy0, vy1); ax.set_aspect("equal")
+    box = dict(boxstyle="round,pad=0.15", fc=SURF, ec="none", alpha=0.85)
+    winners = {}
     for p in pts:
         j, i = int((p["y"] - oy) // C), int((p["x"] - ox) // C)
-        axes[0].annotate(f"WP-{p['waypoint_id']}  {p['rssi']:.0f}", (p["x"], p["y"]), xytext=(10, -3),
-                         textcoords="offset points", fontsize=9, color=INK, bbox=box)
-        axes[1].annotate(f"{allv[j, i]:.0f}  {names[strongest[j, i]]}", (p["x"], p["y"]), xytext=(10, -3),
-                         textcoords="offset points", fontsize=8.5, color=INK, bbox=box)
+        # number above the spot, value below: neighbours 0.5 m apart no longer overprint each other
+        axes[0].annotate(str(p["waypoint_id"]), (p["x"], p["y"]), xytext=(0, 6), textcoords="offset points",
+                         ha="center", va="bottom", fontsize=7.5, color=INK2)
+        axes[0].annotate(f"{p['rssi']:.0f}", (p["x"], p["y"]), xytext=(0, -6), textcoords="offset points",
+                         ha="center", va="top", fontsize=8.5, color=INK, bbox=box)
+        axes[1].annotate(f"{allv[j, i]:.0f}", (p["x"], p["y"]), xytext=(0, -6), textcoords="offset points",
+                         ha="center", va="top", fontsize=8.5, color=INK, bbox=box)
+        winners[names[strongest[j, i]]] = winners.get(names[strongest[j, i]], 0) + 1
+    axes[1].text(0.0, -0.13, "strongest at the spots: " + ", ".join(
+        f"{n} ({k})" for n, k in sorted(winners.items(), key=lambda kv: -kv[1])),
+        transform=axes[1].transAxes, fontsize=8.5, color=INK2, va="top")
     cb = fig.colorbar(im, ax=axes, shrink=0.55, pad=0.02)
     cb.set_label("RSSI (dBm), IDW estimate"); cb.outline.set_visible(False)
     cb.ax.tick_params(color=MUTED, labelcolor=INK2)
     cb.set_ticks(np.arange(vmin, vmax + 1, 5))
-    fig.legend(handles=[Patch(facecolor=WALL, label="wall / outside the room"),
+    fig.legend(handles=[Patch(facecolor=WALL, label="wall / unknown / outside the map"),
                         Patch(facecolor="#e8eef6", edgecolor=MUTED, hatch="//",
                               label=f"extrapolated: more than {extrap_m:g} m from a measured spot"),
                         plt.Line2D([], [], marker="o", ls="", color=INK, markeredgecolor=SURF,
-                                   markersize=8, label="measured spot (median, dBm)")],
-               loc="lower center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.45, -0.005))
+                                   markersize=8, label="measured spot: number, median dBm")],
+               loc="lower center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.45, -0.07))
     g = summary["grid"]
     fig.suptitle(title or f"Session {summary['session_id']}: {len(pts)} spots "
                           f"(IDW, power {summary['config']['idw_power']:g}, {g['cell_size_m']:g} m cells)",
@@ -125,10 +144,12 @@ def main(argv=None):
     ap.add_argument("--network", required=True, help="network (SSID) for the left panel")
     ap.add_argument("--out", help="PNG path (default <processed>/preview_heatmap.png)")
     ap.add_argument("--extrap", type=float, default=0.8, help="metres from a measured spot")
+    ap.add_argument("--margin", type=float, default=0.75, help="metres of floor shown around the spots")
     ap.add_argument("--title")
     args = ap.parse_args(argv)
     out = args.out or str(Path(args.processed) / "preview_heatmap.png")
-    print(render(args.processed, args.map, args.network, out, args.extrap, title=args.title))
+    print(render(args.processed, args.map, args.network, out, args.extrap, title=args.title,
+                 margin_m=args.margin))
 
 
 if __name__ == "__main__":
