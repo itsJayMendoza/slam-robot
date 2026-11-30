@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Laptop control window for the robot's survey manager (stop-and-scan WiFi survey).
 
-Pick the spacing and dwell, Plan (the points appear in RViz), then Start. Pause stops after the
-current scan (or right away while driving); Resume carries on; Stop ends the session early (it is
-kept, marked interrupted). Talks to the robot only through std_msgs/String, so this Jazzy window
+Pick the spacing and dwell, Plan (the points appear in RViz), then Start. Skip leaves a point out
+(for example beyond the power cable's reach), Restore puts it back. Pause stops after the current
+scan (or right away while driving); Resume carries on; Stop ends the session early (it is kept,
+marked interrupted). Sessions are named automatically: survey_001, survey_002, ... Talks to the robot only through std_msgs/String, so this Jazzy window
 works with the Humble robot. Started by scripts/view_survey.sh.
 """
 import re
@@ -39,11 +40,14 @@ class Panel:
         tk.OptionMenu(self.root, self.dwell, *DWELLS,
                       command=lambda v: self.send(f"dwell {v}")).grid(row=0, column=3, sticky="w", **pad)
 
-        tk.Label(self.root, text="Session label").grid(row=1, column=0, sticky="e", **pad)
-        self.label_var = tk.StringVar()
-        tk.Entry(self.root, textvariable=self.label_var, width=22).grid(row=1, column=1, columnspan=2,
-                                                                         sticky="we", **pad)
-        tk.Button(self.root, text="Set", command=lambda: self.send(f"label {self.label_var.get().strip()}")
+        tk.Label(self.root, text="Point number").grid(row=1, column=0, sticky="e", **pad)
+        self.point = tk.StringVar()
+        entry = tk.Entry(self.root, textvariable=self.point, width=6)
+        entry.grid(row=1, column=1, sticky="w", **pad)
+        entry.bind("<Return>", lambda e: self.point_cmd("skip"))
+        tk.Button(self.root, text="Skip", width=8, command=lambda: self.point_cmd("skip")
+                  ).grid(row=1, column=2, **pad)
+        tk.Button(self.root, text="Restore", width=8, command=lambda: self.point_cmd("unskip")
                   ).grid(row=1, column=3, sticky="w", **pad)
 
         buttons = [("Plan", "plan", None), ("Start", "start", "#2e7d32"), ("Pause", "pause", "#ef6c00"),
@@ -59,12 +63,20 @@ class Panel:
         self.label = tk.Label(self.root, text=self.status, anchor="w", justify="left",
                               wraplength=520, font=("TkDefaultFont", 10, "bold"))
         self.label.grid(row=3, column=0, columnspan=4, sticky="we", **pad)
-        tk.Label(self.root, text="RViz: grey = to do, green = now, blue = scanned, red = inaccessible",
+        tk.Label(self.root, text="RViz: grey = to do, green = now, blue = scanned, red = unreachable, black = skipped",
                  fg="#555").grid(row=4, column=0, columnspan=4, **pad)
         self.root.after(200, self.refresh)
 
     def send(self, cmd):
         self.pub.publish(String(data=cmd))
+
+    def point_cmd(self, cmd):
+        n = self.point.get().strip().lstrip("#")
+        if n.isdigit():
+            self.send(f"{cmd} {int(n)}")
+            self.point.set("")
+        else:
+            self.status = "type the number shown above the point in RViz, e.g. 4"
 
     def on_status(self, msg):
         self.status = msg.data

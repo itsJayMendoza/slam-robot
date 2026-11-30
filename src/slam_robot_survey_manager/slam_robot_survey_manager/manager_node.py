@@ -9,12 +9,14 @@ as the hand-carried walk survey (records.json, waypoints.json, notification.json
 `postprocess` reads it unchanged; survey_meta.json, plan/ and map/ are extras.
 
 Control over plain std_msgs/String (so the Jazzy laptop window works with the Humble robot):
-  /survey/command  plan | start | pause | resume | stop | spacing <m> | dwell <s> | label <text>
+  /survey/command  plan | start | pause | resume | stop | spacing <m> | dwell <s>
+                   | skip <id> | unskip <id> | label <text> (default: automatic survey_001, ...)
   /survey/status   one line, latched;  /survey/markers  the stops on the map (MarkerArray)
 """
 import json
 import math
 import os
+import re
 import shutil
 import time
 from pathlib import Path
@@ -38,7 +40,7 @@ from slam_robot_waypoints.grid import load_map_yaml
 from slam_robot_waypoints.io import load_waypoints, save_waypoints
 from slam_robot_wifi_scanner.session import SessionWriter
 
-from .plan import INACCESSIBLE, PENDING, SCANNED, SurveyPlan, yaw_deg
+from .plan import INACCESSIBLE, PENDING, SCANNED, SKIPPED, SurveyPlan, yaw_deg
 from .records import best_ap, raw_to_beacon
 from .settle import SettleDetector
 
@@ -112,6 +114,8 @@ class SurveyManager(Node):
             elif cmd == "label" and not busy:
                 self.label = arg.strip()
                 self.publish(f"label set: {self.label or '(automatic)'}")
+            elif cmd in ("skip", "unskip"):
+                self.skip(cmd, int(arg))
             elif cmd == "plan" and not busy:
                 self.make_plan()
             elif cmd == "start" and not busy:
@@ -129,6 +133,36 @@ class SurveyManager(Node):
                 self.get_logger().warn(f"ignored command {msg.data!r} in state {self.state}")
         except (ValueError, OSError) as e:
             self.publish(f"error: {e}")
+
+    def skip(self, cmd, stop_id):
+        if self.plan is None:
+            raise ValueError("press Plan first")
+        if cmd == "unskip":
+            if self.state in (NAVIGATE, SETTLE, SCAN):
+                raise ValueError("restore a point while idle or paused")
+            self.plan.unskip(stop_id)
+            self.publish(f"point {stop_id} restored")
+        else:
+            current = self.state in (NAVIGATE, SETTLE, SCAN, PAUSED) and self.stop_now is not None \
+                and self.stop_now.id == stop_id
+            if current and self.state == SCAN:
+                raise ValueError(f"point {stop_id} is being scanned; it is done in a few seconds")
+            self.plan.skip(stop_id)
+            self.publish(f"point {stop_id} skipped")
+            if current and self.state in (NAVIGATE, SETTLE):
+                if self.goal is not None:
+                    self.goal.cancel_goal_async()
+                    self.goal = None
+                self.go_next()                  # drive on to the next point
+        if self.writer is not None:
+            self.write_meta()
+        self.markers()
+
+    def next_session_id(self):
+        """survey_001, survey_002, ...: one more than the highest number already in sessions_dir."""
+        used = [int(m.group(1)) for d in (self.sessions_dir.iterdir() if self.sessions_dir.exists() else [])
+                if (m := re.fullmatch(r"survey_(\d+)", d.name))]
+        return f"survey_{max(used, default=0) + 1:03d}"
 
     def make_plan(self):
         if self.waypoints_file:
@@ -161,15 +195,23 @@ class SurveyManager(Node):
         if not self.scanner.wait_for_server(timeout_sec=2.0):
             self.publish("cannot start: the WiFi scanner is not running")
             return
-        sid = self.label or time.strftime("robot_%Y%m%d_%H%M%S")
+        if self.plan.current() is None:
+            self.publish("cannot start: every point is skipped")
+            return
+        sid = self.label or self.next_session_id()
         self.session_dir = self.sessions_dir / sid
-        if (self.session_dir / "notification.json").exists():
-            self.publish(f"cannot start: session '{sid}' already exists (change the label)")
+        if self.session_dir.exists():
+            self.publish(f"cannot start: session '{sid}' already exists")
             return
         self.writer = SessionWriter(self.session_dir, sid, self.floor, self.spacing)
-        for s in self.plan.stops:
+        # points skipped before the start are left out of the session and of plan/ (so a repeat
+        # run from plan/waypoints.json leaves them out too)
+        active = [s for s in self.plan.stops if s.status != SKIPPED]
+        for s in active:
             self.writer.add_waypoint(s.id, s.x, s.y)
-        save_waypoints(self.session_dir / "plan", self.wps, self.spacing, self.clearance)
+        keep = {s.id for s in active}
+        save_waypoints(self.session_dir / "plan", [w for w in self.wps if w.id in keep],
+                       self.spacing, self.clearance)
         self.copy_map()
         self.meta = {"session_id": sid, "floor": self.floor, "map_yaml": self.map_yaml,
                      "spacing_m": self.spacing, "clearance_m": self.clearance,
@@ -358,7 +400,7 @@ class SurveyManager(Node):
         if self.plan is not None and self.plan.stops:
             c = self.plan.counts()
             parts.append(f"point {self.plan.position()}/{len(self.plan.stops)}"
-                         f" (scanned {c[SCANNED]}, inaccessible {c[INACCESSIBLE]})")
+                         f" (scanned {c[SCANNED]}, inaccessible {c[INACCESSIBLE]}, skipped {c[SKIPPED]})")
             if self.state == SCAN:
                 parts.append(f"scan {self.scan_elapsed:.0f}/{self.dwell:g} s")
             if self.state in (NAVIGATE, SETTLE, SCAN):
@@ -370,6 +412,13 @@ class SurveyManager(Node):
             if last is not None and last.best:
                 parts.append(f"last WP-{last.id:03d}: {last.best}")
         parts.append(f"spacing {self.spacing:g} m | dwell {self.dwell:g} s")
+        if self.session_dir is not None and self.state != IDLE:
+            parts.append(f"session {self.session_dir.name}")
+        elif self.state in (IDLE, DONE):
+            try:
+                parts.append(f"next session {self.label or self.next_session_id()}")
+            except OSError:
+                pass
         parts.append(self.last_text)
         self.status_pub.publish(String(data=" | ".join(parts)))
 
@@ -380,7 +429,8 @@ class SurveyManager(Node):
             self.marker_pub.publish(out)
             return
         stamp = self.get_clock().now().to_msg()
-        colours = {PENDING: (0.75, 0.75, 0.75), SCANNED: (0.2, 0.55, 1.0), INACCESSIBLE: (0.9, 0.2, 0.2)}
+        colours = {PENDING: (0.75, 0.75, 0.75), SCANNED: (0.2, 0.55, 1.0), INACCESSIBLE: (0.9, 0.2, 0.2),
+                   SKIPPED: (0.15, 0.15, 0.15)}
         for s in self.plan.stops:
             m = Marker()
             m.header.frame_id, m.header.stamp = "map", stamp

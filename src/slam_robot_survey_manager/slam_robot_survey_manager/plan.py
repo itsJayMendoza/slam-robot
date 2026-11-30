@@ -1,14 +1,15 @@
 """Survey bookkeeping, no ROS: which stop is next, retries, inaccessible stops, progress and ETA.
 
 The robot visits the stops in order. A stop Nav2 cannot reach is tried once more and then marked
-inaccessible (the thesis definition: no valid stop-and-scan waypoint there). Each scanned stop
+inaccessible (the thesis definition: no valid stop-and-scan waypoint there). The operator can also
+skip a stop (for example out of the power cable's reach); skipped is kept apart from inaccessible. Each scanned stop
 keeps where the robot really stood (the localized pose), which can differ a few cm from the plan.
 """
 import math
 from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
-PENDING, SCANNED, INACCESSIBLE = "pending", "scanned", "inaccessible"
+PENDING, SCANNED, INACCESSIBLE, SKIPPED = "pending", "scanned", "inaccessible", "skipped"
 
 
 @dataclass
@@ -46,6 +47,28 @@ class SurveyPlan:
     def current(self) -> Optional[Stop]:
         return next((s for s in self.stops if s.status == PENDING), None)
 
+    def find(self, stop_id: int) -> Stop:
+        for s in self.stops:
+            if s.id == stop_id:
+                return s
+        raise ValueError(f"there is no point {stop_id}")
+
+    def skip(self, stop_id: int) -> Stop:
+        s = self.find(stop_id)
+        if s.status != PENDING:
+            raise ValueError(f"point {stop_id} is already {s.status}")
+        s.status = SKIPPED
+        s.notes.append("skipped by the operator")
+        return s
+
+    def unskip(self, stop_id: int) -> Stop:
+        s = self.find(stop_id)
+        if s.status != SKIPPED:
+            raise ValueError(f"point {stop_id} is not skipped")
+        s.status = PENDING
+        s.notes.append("restored by the operator")
+        return s
+
     def nav_failed(self, stop: Stop, reason: str) -> bool:
         """Count a failed drive. Returns True if the stop will be tried again."""
         stop.nav_attempts += 1
@@ -68,7 +91,7 @@ class SurveyPlan:
         self.t_last_done = t
 
     def counts(self):
-        c = {PENDING: 0, SCANNED: 0, INACCESSIBLE: 0}
+        c = {PENDING: 0, SCANNED: 0, INACCESSIBLE: 0, SKIPPED: 0}
         for s in self.stops:
             c[s.status] += 1
         return c
@@ -80,8 +103,8 @@ class SurveyPlan:
 
     def eta_s(self, now: float) -> Optional[float]:
         """Remaining time from the average time per finished stop so far."""
-        finished = [s for s in self.stops if s.status != PENDING]
-        pending = len(self.stops) - len(finished)
+        finished = [s for s in self.stops if s.status in (SCANNED, INACCESSIBLE)]   # took time
+        pending = sum(1 for s in self.stops if s.status == PENDING)
         if not finished or self.t_first_arrival is None or pending == 0:
             return None if pending else 0.0
         per_stop = (now - self.t_first_arrival) / len(finished)

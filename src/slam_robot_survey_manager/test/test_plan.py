@@ -20,7 +20,7 @@ def test_visits_in_order_and_times_the_survey():
         p.arrived(stop, t0)
         p.scanned(stop, t0 + 12, stop.x, stop.y, 0.0, 100, 4, "net -50 dBm")
     assert p.current() is None
-    assert p.counts() == {PENDING: 0, SCANNED: 3, INACCESSIBLE: 0}
+    assert p.counts() == {PENDING: 0, SCANNED: 3, INACCESSIBLE: 0, "skipped": 0}
     assert p.completion_time_s() == 52.0          # first arrival 10 s to last scan done 62 s
 
 
@@ -97,3 +97,24 @@ def test_best_ap_prefers_targets():
     assert best_ap(aps) == "Other -40 dBm"
     assert best_ap(aps, ["Mine"]) == "Mine -70 dBm"
     assert best_ap([]) is None
+
+
+def test_skip_and_restore():
+    from slam_robot_survey_manager.plan import SKIPPED
+    p = plan3()
+    p.skip(2)
+    assert p.find(2).status == SKIPPED
+    s = p.current()
+    p.arrived(s, 0.0)
+    p.scanned(s, 10.0, 1, 0, 0, 5, 1, None)
+    assert p.current().id == 3                     # 2 is passed over
+    assert p.counts()[SKIPPED] == 1
+    assert p.eta_s(10.0) == pytest.approx(10.0)    # one stop left at 10 s each; skipped one not counted
+    with pytest.raises(ValueError):
+        p.skip(1)                                  # already scanned
+    with pytest.raises(ValueError):
+        p.skip(9)                                  # no such point
+    p.unskip(2)
+    assert p.current().id == 2
+    with pytest.raises(ValueError):
+        p.unskip(3)                                # not skipped

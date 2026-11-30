@@ -3,7 +3,8 @@ import time
 from dataclasses import dataclass
 from typing import Iterator, Optional, Tuple
 
-from scapy.layers.dot11 import Dot11, Dot11Beacon, Dot11Elt, RadioTap
+# scapy is imported inside the parsing functions: it takes seconds to load on the Pi, and modules
+# that only need the Beacon record (the session writer, the survey manager) should not pay for it.
 
 IE_SSID = 0
 IE_DS_PARAMS = 3
@@ -73,6 +74,7 @@ def classify_encryption(privacy: bool, akms: Optional[list], has_wpa_ie: bool) -
 
 
 def _iter_ies(pkt) -> Iterator[Tuple[int, bytes]]:
+    from scapy.layers.dot11 import Dot11Elt
     elt = pkt.getlayer(Dot11Elt)
     while elt is not None and isinstance(elt, Dot11Elt):
         yield elt.ID, bytes(elt.info)
@@ -81,6 +83,7 @@ def _iter_ies(pkt) -> Iterator[Tuple[int, bytes]]:
 
 def parse_beacon(pkt, t_unix: Optional[float] = None) -> Optional[Beacon]:
     """Return a Beacon, or None if pkt is not a (parseable) beacon frame."""
+    from scapy.layers.dot11 import Dot11, Dot11Beacon, RadioTap
     try:
         if not pkt.haslayer(Dot11Beacon):
             return None
