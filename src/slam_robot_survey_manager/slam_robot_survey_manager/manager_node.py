@@ -67,6 +67,9 @@ class SurveyManager(Node):
         self.label = str(p("label", "").value)
         self.targets = [s for s in p("target_ssids", [""]).value if s]
         self.max_nav = int(p("max_nav_attempts", 2).value)
+        # if Nav2 gives up this close to a point, scan where the robot stands (its real pose is
+        # logged, and a WiFi reading 10-25 cm off the plan is as good as on it)
+        self.close_enough = float(p("close_enough_m", 0.25).value)
         self.settle = SettleDetector(float(p("settle_lin_tol", 0.01).value),
                                      float(p("settle_ang_tol", 0.02).value),
                                      float(p("settle_s", 1.0).value))
@@ -218,7 +221,8 @@ class SurveyManager(Node):
                      "dwell_s": self.dwell, "target_ssids": self.targets,
                      "settle": {"lin_tol": self.settle.lin_tol, "ang_tol": self.settle.ang_tol,
                                 "hold_s": self.settle.hold_s, "timeout_s": self.settle_timeout},
-                     "max_nav_attempts": self.max_nav, "start_unix": time.time(),
+                     "max_nav_attempts": self.max_nav, "close_enough_m": self.close_enough,
+                     "start_unix": time.time(),
                      "scanner_messages": []}
         self.get_logger().info(f"survey {sid}: {len(self.plan.stops)} points -> {self.session_dir}")
         self.pause_requested = False
@@ -280,7 +284,18 @@ class SurveyManager(Node):
         self.goal = None
         if self.state != NAVIGATE or stop is not self.stop_now:
             return                                   # paused or stopped meanwhile
-        if status == GoalStatus.STATUS_SUCCEEDED:
+        near = None
+        if status != GoalStatus.STATUS_SUCCEEDED:
+            pose = self.pose()
+            if pose is not None:
+                d = math.hypot(pose[0] - stop.x, pose[1] - stop.y)
+                if d <= self.close_enough:
+                    near = d
+        if status == GoalStatus.STATUS_SUCCEEDED or near is not None:
+            if near is not None:
+                stop.notes.append(f"Nav2 stopped {near * 100:.0f} cm from the point; scanned there")
+                self.get_logger().warn(f"WP-{stop.id:03d}: Nav2 gave up {near * 100:.0f} cm away; "
+                                       "close enough, scanning here")
             self.plan.arrived(stop, time.time())
             self.settle.reset()
             self.settle_t0 = time.monotonic()

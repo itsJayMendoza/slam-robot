@@ -35,6 +35,8 @@ for i,l in enumerate(L):
 open(p,"w").write("\n".join(L))
 PY
 source /opt/ros/humble/setup.bash
-touch src/ydlidar_ros2_driver/src/ydlidar_ros2_driver_node.cpp   # relink against the patched SDK
+# Clean rebuild: colcon also builds its own copy of the SDK (ydlidar_sdk) from YDLidar-SDK/, and an
+# incremental build left the driver linked to the old, unpatched copy.
+rm -rf build/ydlidar_sdk install/ydlidar_sdk build/ydlidar_ros2_driver install/ydlidar_ros2_driver
 CMAKE_PREFIX_PATH="$WS/sdk_install" colcon build --symlink-install \
   --cmake-args -DCMAKE_EXE_LINKER_FLAGS="-L$WS/sdk_install/lib"

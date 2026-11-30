@@ -125,6 +125,10 @@ class LiveScanner:
     def __init__(self, iface: str, channels: Sequence[int], channel_dwell_s: float,
                  adaptive: bool = True, rediscover_s: float = 10.0, max_age_s: float = 30.0):
         from scapy.sendrecv import AsyncSniffer  # imported lazily: needs root + scapy
+        # Load the 802.11 layers BEFORE sniffing: importing them registers RadioTap as the decoder
+        # for the monitor interface's link type. Without it every frame stays raw bytes and no
+        # beacon is ever recognised (beacon.py imports these layers only when parsing).
+        import scapy.layers.dot11  # noqa: F401
         self.collector = Collector()
         active = (lambda: self.collector.channels_seen(max_age_s)) if adaptive else None
         self.hopper = ChannelHopper(iface, channels, channel_dwell_s, active, rediscover_s)
