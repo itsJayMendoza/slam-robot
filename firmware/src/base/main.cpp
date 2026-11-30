@@ -21,7 +21,7 @@
 #include <Arduino.h>
 #include "driver/pulse_cnt.h"
 
-static const char* VERSION = "slam-robot-base 0.4";
+static const char* VERSION = "slam-robot-base 0.5";
 
 // ---------- limits and timing ----------
 static const uint32_t LOOP_US = 20000;            // 50 Hz speed loop
@@ -32,9 +32,13 @@ static const float ACCEL_CPS2 = 90000;            // target ramp, about 0.4 m/s^
 static const int PWM_BITS = 11, PWM_MAX = 2047;   // 20 kHz with 2,048 steps
 static const uint32_t PWM_HZ = 20000;
 static const int DUTY_MAX = 500;                  // about 24 %; MAX_CPS needs about 400 in the air
-static const int STALL_DUTY = 250;                // stall: this much duty but under STALL_CPS ...
+// Stall: near full duty but hardly turning. A blocked wheel at speed runs into DUTY_MAX; at slow
+// speeds the loop tops out near 36 + cps/137.5 + INTEG_DUTY_MAX (under 400, about 19 %, harmless), so
+// a slow wheel that needs a moment of extra push is no longer called stalled. (0.4 used 250 for 1 s,
+// which tripped on the floor during Nav2's slow approach and turns while nothing was blocking.)
+static const int STALL_DUTY = 450;                // stall: this much duty but under STALL_CPS ...
 static const float STALL_CPS = 2400;              // about 1.1 cm/s
-static const uint32_t STALL_MS = 1000;            // ... for this long
+static const uint32_t STALL_MS = 1500;            // ... for this long
 static const float WRONG_DIR_CPS = 8000;          // turning against the target this fast ...
 static const uint32_t WRONG_DIR_MS = 300;         // ... for this long
 static const float OVERSPEED_CPS = MAX_CPS * 1.6f;
@@ -43,7 +47,8 @@ static const float OVERSPEED_CPS = MAX_CPS * 1.6f;
 // Defaults from the wheels-in-the-air sweep (duty8 = 4.5 + cps / 1100, i.e. duty11 = 36 + cps / 137.5);
 // to be tuned on the floor with "k".
 static float KP = 0.01f, KI = 0.02f, KFF = 1.0f / 137.5f, KOFS = 36.0f;
-static const float INTEG_DUTY_MAX = 200;          // anti-windup: the integral term stays within this
+static const float INTEG_DUTY_MAX = 300;          // anti-windup: the integral term stays within this
+                                                  // (0.4: 200, too little to start a slow wheel on the floor)
 
 static const uint8_t STBY = 33;
 

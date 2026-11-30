@@ -15,6 +15,9 @@ namespace
 {
 constexpr int kMaxFailures = 10;          // consecutive lost replies before giving up (0.2 s at 50 Hz)
 constexpr double kFaultClearAfterS = 1.0; // a latched fault is cleared after this long at zero command
+constexpr double kFaultRetryAfterS = 2.0; // ... or after this long anyway: Nav2 keeps commanding (its
+                                          // recoveries too), so waiting for zero kept the motors off
+                                          // for over a minute; a real blockage simply trips again
 
 double param(const hardware_interface::HardwareInfo & info, const std::string & name, double fallback)
 {
@@ -125,6 +128,7 @@ SlamRobotSystem::CallbackReturn SlamRobotSystem::on_activate(const rclcpp_lifecy
   failures_ = 0;
   fault_ = 0;
   zero_since_ = clock_.now();
+  fault_since_ = clock_.now();   // same (steady) clock as now(): mixing clock types throws
   RCLCPP_INFO(logger_, "base active (%.0f counts per wheel turn)", counts_per_rev_);
   return CallbackReturn::SUCCESS;
 }
@@ -191,8 +195,9 @@ hardware_interface::return_type SlamRobotSystem::read(const rclcpp::Time &, cons
 
   if (state_.fault != fault_) {
     if (state_.fault) {
-      RCLCPP_ERROR(logger_, "base fault: %s; motors stopped until the commands are zero for %.0f s",
-        fault_text(state_.fault).c_str(), kFaultClearAfterS);
+      RCLCPP_ERROR(logger_, "base fault: %s; motors stopped, retrying in %.0f s",
+        fault_text(state_.fault).c_str(), kFaultRetryAfterS);
+      fault_since_ = clock_.now();
     }
     fault_ = state_.fault;
   }
@@ -205,9 +210,11 @@ hardware_interface::return_type SlamRobotSystem::write(const rclcpp::Time &, con
   const bool zero = left_.command == 0.0 && right_.command == 0.0;
   if (!zero) {zero_since_ = clock_.now();}
   std::string reply;
-  if (fault_ && zero && (clock_.now() - zero_since_).seconds() > kFaultClearAfterS) {
+  const bool waited_zero = zero && (clock_.now() - zero_since_).seconds() > kFaultClearAfterS;
+  const bool waited_long = fault_ && (clock_.now() - fault_since_).seconds() > kFaultRetryAfterS;
+  if (fault_ && (waited_zero || waited_long)) {
     if (request("x", "ok", reply)) {
-      RCLCPP_INFO(logger_, "fault cleared");
+      RCLCPP_WARN(logger_, "fault cleared, motors on again");
       fault_ = 0;
     }
   }

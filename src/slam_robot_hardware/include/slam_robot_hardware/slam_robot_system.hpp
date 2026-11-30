@@ -56,6 +56,7 @@ private:
   int failures_ = 0;             // consecutive missing replies
   int fault_ = 0;
   rclcpp::Time zero_since_;
+  rclcpp::Time fault_since_;
   rclcpp::Logger logger_ = rclcpp::get_logger("SlamRobotSystem");
   rclcpp::Clock clock_{RCL_STEADY_TIME};
 };
