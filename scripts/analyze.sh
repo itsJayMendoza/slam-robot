@@ -2,6 +2,7 @@
 # Laptop: fetch survey sessions from the Pi, post-process them, draw heatmaps, get experiment numbers.
 #
 #   scripts/analyze.sh fetch survey_003                  copy ~/sessions/survey_003 from the Pi to runs/
+#                                                        (ROBOT=robot@<ip> if slam.local does not resolve)
 #   scripts/analyze.sh process runs/survey_003 ["Yumi 2.4G"]
 #                                                        clean + IDW/Kriging (results in runs/store),
 #                                                        heatmap PNG for the network (default: strongest)
@@ -23,7 +24,7 @@ case "$cmd" in
     [ $# -ge 1 ] || { echo "usage: $0 fetch <session name on the Pi>" >&2; exit 1; }
     for s in "$@"; do
       if [ -e "runs/$s" ]; then echo "runs/$s already exists; not overwriting" >&2; exit 1; fi
-      scp -r "robot@slam.local:~/sessions/$s" runs/
+      scp -r "${ROBOT:-robot@slam.local}:~/sessions/$s" runs/
       echo "-> runs/$s"
     done
     ;;
@@ -52,5 +53,5 @@ PY
     in_docker "python3 -m slam_robot_postprocess.experiments $cmd $args"
     ;;
   *)
-    sed -n '2,13p' "$0"; exit 1 ;;
+    sed -n '2,14p' "$0"; exit 1 ;;
 esac
