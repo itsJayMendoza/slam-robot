@@ -86,7 +86,7 @@ Last updated: 2026-11-18.
 
 ## 8. Post-processing
 - [~] `slam_robot_interpolation` (IDW, Ordinary Kriging, variance, holdout, k-fold, thinning, metrics, per-AP table, gap finder): 34 tests pass
-- [~] Heatmap PNG rendering overlaid on the floor plan (RSSI, SNR where valid, noise where valid, Kriging variance): `heatmap_preview` (IDW, one network + all networks, extrapolated cells hatched), cropped to the floor around the measured spots with readable labels; Kriging variance panel still to do
+- [~] Heatmap PNG rendering overlaid on the floor plan (RSSI, SNR where valid, noise where valid, Kriging variance): `heatmap_preview` (IDW, one network + all networks, extrapolated cells hatched), cropped to the floor around the measured spots with readable labels, `--method IDW|Kriging` (analyze.sh saves both); first Kriging on real data: survey_003 (0.25 m, 30 points) ran for 5 networks, IDW and Kriging within 0.3-2 dB on average; Kriging variance panel still to do
 - [~] `slam_robot_postprocess`: the T1 post-processing pipeline, phases A-D (session checks, untouched raw copy, cleaning with per-reason counts incl. off-channel and the adapter's -239 placeholder, median merge, per-SSID sets, grid from map.yaml, IDW, Kriging with min-points/fail handling, all-networks view, T1 JSON outputs); 26 tests incl. the T1 worked example reproduced exactly; run on the first real walk (session 001). Not yet: HTTP transfer + 3-attempt retry
 - [ ] Coverage gap report as a deliverable (document or CSV), with measured vs interpolated
 - [ ] Threshold values configurable (RSSI -67 dBm, SNR 20 dB; the thesis lit review's 25 dB noted)

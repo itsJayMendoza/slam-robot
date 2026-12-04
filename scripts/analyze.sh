@@ -5,7 +5,8 @@
 #                                                        (ROBOT=robot@<ip> if slam.local does not resolve)
 #   scripts/analyze.sh process runs/survey_003 ["Yumi 2.4G"]
 #                                                        clean + IDW/Kriging (results in runs/store),
-#                                                        heatmap PNG for the network (default: strongest)
+#                                                        heatmap PNGs for the network (default: strongest):
+#                                                        IDW, and Kriging when it ran (20+ points)
 #   scripts/analyze.sh dwell   runs/survey_003 runs/survey_004 ...      E2: spread within each dwell
 #   scripts/analyze.sh repeat  runs/survey_003 runs/survey_004 ...      E3: spread across repeat runs
 #   scripts/analyze.sh compare runs/survey_003 runs/walk_001            E4: robot vs walk test (RMSE)
@@ -44,14 +45,17 @@ print(max(sets, key=lambda n: (len(sets[n]), statistics.fmean(p["rssi"] for p in
 PY
 )"
     fi
-    PYTHONPATH="$ROOT/src/slam_robot_postprocess:$ROOT/src/slam_robot_waypoints" \
-      python3 -W ignore -m slam_robot_postprocess.preview "$P" --map "$MAP" --network "$NET" \
-      --out "$S/heatmap_${NET//[^A-Za-z0-9._-]/_}.png" --title "Session $SID: $NET"
+    for M in IDW Kriging; do
+      PYTHONPATH="$ROOT/src/slam_robot_postprocess:$ROOT/src/slam_robot_waypoints" \
+        python3 -W ignore -m slam_robot_postprocess.preview "$P" --map "$MAP" --network "$NET" \
+        --method $M --out "$S/heatmap_${M}_${NET//[^A-Za-z0-9._-]/_}.png" \
+        --title "Session $SID: $NET ($M)" 2>&1 | grep -v "^no Kriging result" || true
+    done
     ;;
   dwell|repeat|compare)
     args=""; for a in "$@"; do args+=" '$a'"; done
     in_docker "python3 -m slam_robot_postprocess.experiments $cmd $args"
     ;;
   *)
-    sed -n '2,14p' "$0"; exit 1 ;;
+    sed -n '2,15p' "$0"; exit 1 ;;
 esac

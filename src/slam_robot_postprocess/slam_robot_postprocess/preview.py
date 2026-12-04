@@ -49,7 +49,7 @@ def view_box(free, ox, oy, cell, px, py, margin):
 
 
 def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None, title=None,
-           margin_m=0.75):
+           margin_m=0.75, method="IDW"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -71,8 +71,11 @@ def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None
         v[~free] = np.nan
         return v
 
-    one, alldoc = surface(f"IDW_{_safe(network)}.json"), load("IDW_ALL.json")
-    allv = surface("IDW_ALL.json")
+    if not (d / f"{method}_{_safe(network)}.json").exists():
+        status = summary["methods"].get(method, {}).get(network, "not run")
+        raise SystemExit(f"no {method} result for {network!r}: {status}")
+    one, alldoc = surface(f"{method}_{_safe(network)}.json"), load(f"{method}_ALL.json")
+    allv = surface(f"{method}_ALL.json")
     strongest = np.array(alldoc["strongest"]).reshape(U, A)
     pts = sets[network]
     px, py = np.array([p["x"] for p in pts]), np.array([p["y"] for p in pts])
@@ -119,7 +122,7 @@ def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None
         f"{n} ({k})" for n, k in sorted(winners.items(), key=lambda kv: -kv[1])),
         transform=axes[1].transAxes, fontsize=8.5, color=INK2, va="top")
     cb = fig.colorbar(im, ax=axes, shrink=0.55, pad=0.02)
-    cb.set_label("RSSI (dBm), IDW estimate"); cb.outline.set_visible(False)
+    cb.set_label(f"RSSI (dBm), {method} estimate"); cb.outline.set_visible(False)
     cb.ax.tick_params(color=MUTED, labelcolor=INK2)
     cb.set_ticks(np.arange(vmin, vmax + 1, 5))
     fig.legend(handles=[Patch(facecolor=WALL, label="wall / unknown / outside the map"),
@@ -129,8 +132,9 @@ def render(processed, map_yaml, network, out, extrap_m=0.8, vmin=None, vmax=None
                                    markersize=8, label="measured spot: number, median dBm")],
                loc="lower center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.45, -0.07))
     g = summary["grid"]
-    fig.suptitle(title or f"Session {summary['session_id']}: {len(pts)} spots "
-                          f"(IDW, power {summary['config']['idw_power']:g}, {g['cell_size_m']:g} m cells)",
+    how = f"IDW, power {summary['config']['idw_power']:g}" if method == "IDW" else \
+        f"Ordinary Kriging, {summary['config']['kriging_model']} variogram"
+    fig.suptitle(title or f"Session {summary['session_id']}: {len(pts)} spots ({how}, {g['cell_size_m']:g} m cells)",
                  x=0.02, ha="left", fontsize=12, color=INK)
     fig.savefig(out, dpi=150, facecolor=SURF, bbox_inches="tight")
     plt.close(fig)
@@ -145,11 +149,12 @@ def main(argv=None):
     ap.add_argument("--out", help="PNG path (default <processed>/preview_heatmap.png)")
     ap.add_argument("--extrap", type=float, default=0.8, help="metres from a measured spot")
     ap.add_argument("--margin", type=float, default=0.75, help="metres of floor shown around the spots")
+    ap.add_argument("--method", choices=("IDW", "Kriging"), default="IDW")
     ap.add_argument("--title")
     args = ap.parse_args(argv)
     out = args.out or str(Path(args.processed) / "preview_heatmap.png")
     print(render(args.processed, args.map, args.network, out, args.extrap, title=args.title,
-                 margin_m=args.margin))
+                 margin_m=args.margin, method=args.method))
 
 
 if __name__ == "__main__":

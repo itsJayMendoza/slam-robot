@@ -153,7 +153,8 @@ Copy the survey from the robot and make the heatmap (use the survey's name):
 If the robot is reached by IP instead of `slam.local`, put it in front:
 `ROBOT=robot@192.168.1.42 scripts/analyze.sh fetch survey_001`.
 
-The heatmap picture is saved in `runs/survey_001/`. For a specific network:
+The heatmap pictures are saved in `runs/survey_001/`: one for IDW and, when the survey has at least
+20 points (e.g. spacing 0.25 m), one for Kriging. For a specific network:
 
     scripts/analyze.sh process runs/survey_001 "Network Name"
 
