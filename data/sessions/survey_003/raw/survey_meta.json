@@ -1,0 +1,1189 @@
+{
+ "session_id": "survey_003",
+ "floor": "1",
+ "map_yaml": "/home/robot/maps/room1_run2.yaml",
+ "spacing_m": 0.25,
+ "clearance_m": 0.25,
+ "dwell_s": 5.0,
+ "target_ssids": [],
+ "settle": {
+  "lin_tol": 0.01,
+  "ang_tol": 0.02,
+  "hold_s": 1.0,
+  "timeout_s": 8.0
+ },
+ "max_nav_attempts": 2,
+ "close_enough_m": 0.25,
+ "start_unix": 1796378376.6890492,
+ "scanner_messages": [
+  "80 beacons, 38 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "73 beacons, 37 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "80 beacons, 45 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "88 beacons, 50 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "77 beacons, 45 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "71 beacons, 40 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "71 beacons, 38 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "64 beacons, 36 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "57 beacons, 32 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "64 beacons, 42 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "56 beacons, 35 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "49 beacons, 33 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "66 beacons, 43 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "54 beacons, 34 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "54 beacons, 34 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "67 beacons, 41 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "59 beacons, 37 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "61 beacons, 39 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "57 beacons, 32 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "80 beacons, 43 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "71 beacons, 39 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "74 beacons, 43 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "66 beacons, 37 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "64 beacons, 44 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "63 beacons, 37 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "65 beacons, 43 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "57 beacons, 34 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "44 beacons, 30 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "71 beacons, 44 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]",
+  "55 beacons, 30 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+ ],
+ "end_unix": 1796378814.589758,
+ "counts": {
+  "pending": 0,
+  "scanned": 30,
+  "inaccessible": 0,
+  "skipped": 29
+ },
+ "completion_time_s": 411.1278235912323,
+ "stops": [
+  {
+   "id": 1,
+   "x": 0.75,
+   "y": -1.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.72,
+    -1.667,
+    351.8
+   ],
+   "t_arrived": 1796378403.2286305,
+   "t_done": 1796378409.86378,
+   "n_records": 80,
+   "n_aps": 5,
+   "best": "Yumi 2.4G -30 dBm",
+   "notes": [
+    "80 beacons, 38 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 2,
+   "x": 1.0,
+   "y": -1.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.912,
+    -1.714,
+    349.2
+   ],
+   "t_arrived": 1796378414.400381,
+   "t_done": 1796378420.8740997,
+   "n_records": 73,
+   "n_aps": 5,
+   "best": "GiannaAizelle -33 dBm",
+   "notes": [
+    "73 beacons, 37 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 3,
+   "x": 1.25,
+   "y": -1.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.17,
+    -1.747,
+    357.1
+   ],
+   "t_arrived": 1796378424.726648,
+   "t_done": 1796378431.166275,
+   "n_records": 80,
+   "n_aps": 4,
+   "best": "Yumi 2.4G -30 dBm",
+   "notes": [
+    "80 beacons, 45 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 4,
+   "x": 1.5,
+   "y": -1.75,
+   "yaw": 1.5707963267948966,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 5,
+   "x": 1.5,
+   "y": -1.5,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 6,
+   "x": 1.25,
+   "y": -1.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.165,
+    -1.55,
+    167.3
+   ],
+   "t_arrived": 1796378447.8366907,
+   "t_done": 1796378454.3723814,
+   "n_records": 88,
+   "n_aps": 6,
+   "best": "Yumi 2.4G -38 dBm",
+   "notes": [
+    "88 beacons, 50 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 7,
+   "x": 1.0,
+   "y": -1.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.086,
+    -1.523,
+    165.6
+   ],
+   "t_arrived": 1796378456.416089,
+   "t_done": 1796378462.8206296,
+   "n_records": 77,
+   "n_aps": 6,
+   "best": "GiannaAizelle -37 dBm",
+   "notes": [
+    "77 beacons, 45 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 8,
+   "x": 0.75,
+   "y": -1.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.84,
+    -1.495,
+    180.0
+   ],
+   "t_arrived": 1796378466.8685312,
+   "t_done": 1796378473.2580538,
+   "n_records": 71,
+   "n_aps": 5,
+   "best": "GiannaAizelle -35 dBm",
+   "notes": [
+    "71 beacons, 40 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 9,
+   "x": 0.5,
+   "y": -1.5,
+   "yaw": 2.677945044588987,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.589,
+    -1.462,
+    158.8
+   ],
+   "t_arrived": 1796378479.1989462,
+   "t_done": 1796378485.8669345,
+   "n_records": 71,
+   "n_aps": 5,
+   "best": "GiannaAizelle -36 dBm",
+   "notes": [
+    "71 beacons, 38 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 10,
+   "x": 0.0,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 11,
+   "x": 0.25,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 12,
+   "x": 0.5,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.514,
+    -1.32,
+    7.0
+   ],
+   "t_arrived": 1796378495.9152074,
+   "t_done": 1796378502.6180377,
+   "n_records": 64,
+   "n_aps": 5,
+   "best": "GiannaAizelle -38 dBm",
+   "notes": [
+    "64 beacons, 36 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 13,
+   "x": 0.75,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.668,
+    -1.29,
+    13.1
+   ],
+   "t_arrived": 1796378506.957299,
+   "t_done": 1796378513.2542443,
+   "n_records": 57,
+   "n_aps": 6,
+   "best": "Yumi 2.4G -40 dBm",
+   "notes": [
+    "57 beacons, 32 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 14,
+   "x": 1.0,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.909,
+    -1.268,
+    9.5
+   ],
+   "t_arrived": 1796378517.2044103,
+   "t_done": 1796378523.68214,
+   "n_records": 64,
+   "n_aps": 6,
+   "best": "GiannaAizelle -40 dBm",
+   "notes": [
+    "64 beacons, 42 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 15,
+   "x": 1.25,
+   "y": -1.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.156,
+    -1.261,
+    4.7
+   ],
+   "t_arrived": 1796378527.7144673,
+   "t_done": 1796378534.1573896,
+   "n_records": 56,
+   "n_aps": 5,
+   "best": "GiannaAizelle -37 dBm",
+   "notes": [
+    "56 beacons, 35 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 16,
+   "x": 1.5,
+   "y": -1.25,
+   "yaw": 0.24497866312686414,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 17,
+   "x": 2.5,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 18,
+   "x": 1.75,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 19,
+   "x": 1.5,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 20,
+   "x": 1.25,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.269,
+    -1.075,
+    175.0
+   ],
+   "t_arrived": 1796378547.3965528,
+   "t_done": 1796378553.9910002,
+   "n_records": 49,
+   "n_aps": 4,
+   "best": "GiannaAizelle -38 dBm",
+   "notes": [
+    "49 beacons, 33 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 21,
+   "x": 1.0,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.072,
+    -1.023,
+    166.7
+   ],
+   "t_arrived": 1796378558.531388,
+   "t_done": 1796378564.870442,
+   "n_records": 66,
+   "n_aps": 5,
+   "best": "GiannaAizelle -35 dBm",
+   "notes": [
+    "66 beacons, 43 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 22,
+   "x": 0.75,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.845,
+    -0.993,
+    178.5
+   ],
+   "t_arrived": 1796378568.919714,
+   "t_done": 1796378575.351517,
+   "n_records": 54,
+   "n_aps": 6,
+   "best": "GiannaAizelle -34 dBm",
+   "notes": [
+    "54 beacons, 34 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 23,
+   "x": 0.5,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.591,
+    -0.991,
+    187.4
+   ],
+   "t_arrived": 1796378579.8203053,
+   "t_done": 1796378586.2578168,
+   "n_records": 54,
+   "n_aps": 4,
+   "best": "GiannaAizelle -40 dBm",
+   "notes": [
+    "54 beacons, 34 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 24,
+   "x": 0.25,
+   "y": -1.0,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 25,
+   "x": 0.0,
+   "y": -1.0,
+   "yaw": 1.5707963267948966,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 26,
+   "x": 0.0,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 27,
+   "x": 0.25,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 28,
+   "x": 0.5,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.543,
+    -0.832,
+    7.4
+   ],
+   "t_arrived": 1796378601.946994,
+   "t_done": 1796378608.1459422,
+   "n_records": 67,
+   "n_aps": 6,
+   "best": "Yumi 2.4G -32 dBm",
+   "notes": [
+    "67 beacons, 41 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 29,
+   "x": 0.75,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.674,
+    -0.803,
+    10.1
+   ],
+   "t_arrived": 1796378612.304186,
+   "t_done": 1796378618.7630854,
+   "n_records": 59,
+   "n_aps": 4,
+   "best": "Yumi 2.4G -36 dBm",
+   "notes": [
+    "59 beacons, 37 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 30,
+   "x": 1.0,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.91,
+    -0.768,
+    8.9
+   ],
+   "t_arrived": 1796378622.5136132,
+   "t_done": 1796378628.9773262,
+   "n_records": 61,
+   "n_aps": 6,
+   "best": "GiannaAizelle -33 dBm",
+   "notes": [
+    "61 beacons, 39 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 31,
+   "x": 1.25,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.163,
+    -0.753,
+    359.8
+   ],
+   "t_arrived": 1796378632.6484075,
+   "t_done": 1796378639.0545115,
+   "n_records": 57,
+   "n_aps": 4,
+   "best": "Yumi 2.4G -42 dBm",
+   "notes": [
+    "57 beacons, 32 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 32,
+   "x": 1.5,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 33,
+   "x": 1.75,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 34,
+   "x": 2.0,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 35,
+   "x": 2.25,
+   "y": -0.75,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 36,
+   "x": 2.5,
+   "y": -0.75,
+   "yaw": 2.819842099193151,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 37,
+   "x": 1.75,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 38,
+   "x": 1.5,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 39,
+   "x": 1.25,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.257,
+    -0.546,
+    167.8
+   ],
+   "t_arrived": 1796378651.4030724,
+   "t_done": 1796378657.9776428,
+   "n_records": 80,
+   "n_aps": 6,
+   "best": "Yumi 2.4G -34 dBm",
+   "notes": [
+    "80 beacons, 43 rejected, 6 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 40,
+   "x": 1.0,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.089,
+    -0.512,
+    170.1
+   ],
+   "t_arrived": 1796378661.4306073,
+   "t_done": 1796378667.86625,
+   "n_records": 71,
+   "n_aps": 5,
+   "best": "GiannaAizelle -31 dBm",
+   "notes": [
+    "71 beacons, 39 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 41,
+   "x": 0.75,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.848,
+    -0.485,
+    180.7
+   ],
+   "t_arrived": 1796378672.21721,
+   "t_done": 1796378678.547358,
+   "n_records": 74,
+   "n_aps": 4,
+   "best": "GiannaAizelle -31 dBm",
+   "notes": [
+    "74 beacons, 43 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 42,
+   "x": 0.5,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.591,
+    -0.481,
+    183.7
+   ],
+   "t_arrived": 1796378682.6970148,
+   "t_done": 1796378689.1492274,
+   "n_records": 66,
+   "n_aps": 4,
+   "best": "GiannaAizelle -31 dBm",
+   "notes": [
+    "66 beacons, 37 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 43,
+   "x": 0.25,
+   "y": -0.5,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 44,
+   "x": 0.0,
+   "y": -0.5,
+   "yaw": 1.5707963267948966,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 45,
+   "x": 0.0,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 46,
+   "x": 0.25,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 47,
+   "x": 0.5,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.485,
+    -0.343,
+    6.3
+   ],
+   "t_arrived": 1796378709.568293,
+   "t_done": 1796378716.1449356,
+   "n_records": 64,
+   "n_aps": 4,
+   "best": "GiannaAizelle -37 dBm",
+   "notes": [
+    "skipped by the operator",
+    "restored by the operator",
+    "64 beacons, 44 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 48,
+   "x": 0.75,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.656,
+    -0.306,
+    6.4
+   ],
+   "t_arrived": 1796378720.9926283,
+   "t_done": 1796378727.5723195,
+   "n_records": 63,
+   "n_aps": 5,
+   "best": "Yumi 2.4G -34 dBm",
+   "notes": [
+    "63 beacons, 37 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 49,
+   "x": 1.0,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.913,
+    -0.263,
+    10.3
+   ],
+   "t_arrived": 1796378731.3326948,
+   "t_done": 1796378737.7441654,
+   "n_records": 65,
+   "n_aps": 5,
+   "best": "Yumi 2.4G -31 dBm",
+   "notes": [
+    "65 beacons, 43 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 50,
+   "x": 1.25,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    1.156,
+    -0.252,
+    359.9
+   ],
+   "t_arrived": 1796378741.6894493,
+   "t_done": 1796378748.0970902,
+   "n_records": 57,
+   "n_aps": 5,
+   "best": "GiannaAizelle -39 dBm",
+   "notes": [
+    "57 beacons, 34 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 51,
+   "x": 1.5,
+   "y": -0.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 52,
+   "x": 1.75,
+   "y": -0.25,
+   "yaw": 2.896613990462929,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 53,
+   "x": 0.75,
+   "y": 0.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.86,
+    -0.034,
+    171.3
+   ],
+   "t_arrived": 1796378761.747094,
+   "t_done": 1796378768.3753,
+   "n_records": 44,
+   "n_aps": 4,
+   "best": "GiannaAizelle -31 dBm",
+   "notes": [
+    "44 beacons, 30 rejected, 4 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 54,
+   "x": 0.5,
+   "y": 0.0,
+   "yaw": 3.141592653589793,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.599,
+    -0.0,
+    185.7
+   ],
+   "t_arrived": 1796378773.0481477,
+   "t_done": 1796378779.4469345,
+   "n_records": 71,
+   "n_aps": 5,
+   "best": "GiannaAizelle -36 dBm",
+   "notes": [
+    "skipped by the operator",
+    "restored by the operator",
+    "71 beacons, 44 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  },
+  {
+   "id": 55,
+   "x": 0.25,
+   "y": 0.0,
+   "yaw": 3.141592653589793,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 56,
+   "x": 0.0,
+   "y": 0.0,
+   "yaw": 1.5707963267948966,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 57,
+   "x": 0.0,
+   "y": 0.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 58,
+   "x": 0.25,
+   "y": 0.25,
+   "yaw": 0.0,
+   "status": "skipped",
+   "nav_attempts": 0,
+   "actual": null,
+   "t_arrived": null,
+   "t_done": null,
+   "n_records": 0,
+   "n_aps": 0,
+   "best": null,
+   "notes": [
+    "skipped by the operator"
+   ]
+  },
+  {
+   "id": 59,
+   "x": 0.5,
+   "y": 0.25,
+   "yaw": 0.0,
+   "status": "scanned",
+   "nav_attempts": 0,
+   "actual": [
+    0.55,
+    0.186,
+    7.2
+   ],
+   "t_arrived": 1796378807.7508974,
+   "t_done": 1796378814.3564541,
+   "n_records": 55,
+   "n_aps": 5,
+   "best": "GiannaAizelle -40 dBm",
+   "notes": [
+    "skipped by the operator",
+    "restored by the operator",
+    "55 beacons, 30 rejected, 5 APs; channels the adapter cannot tune to (not scanned): [12, 13]"
+   ]
+  }
+ ]
+}

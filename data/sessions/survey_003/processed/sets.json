@@ -1,0 +1,1077 @@
+{
+ "Akhies29 2.4G": [
+  {
+   "waypoint_id": 1,
+   "x": 0.72,
+   "y": -1.6670000000000003,
+   "rssi": -63.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 2,
+   "x": 0.9120000000000001,
+   "y": -1.714,
+   "rssi": -61.5,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 3,
+   "x": 1.17,
+   "y": -1.7470000000000003,
+   "rssi": -53.5,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -61.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -58.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 8,
+   "x": 0.84,
+   "y": -1.495,
+   "rssi": -61.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 9,
+   "x": 0.589,
+   "y": -1.462,
+   "rssi": -57.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 12,
+   "x": 0.514,
+   "y": -1.32,
+   "rssi": -59.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -62.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -66.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 15,
+   "x": 1.156,
+   "y": -1.261,
+   "rssi": -65.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 20,
+   "x": 1.269,
+   "y": -1.075,
+   "rssi": -59.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 21,
+   "x": 1.072,
+   "y": -1.023,
+   "rssi": -56.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -65.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 23,
+   "x": 0.591,
+   "y": -0.9910000000000001,
+   "rssi": -62.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -61.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 29,
+   "x": 0.674,
+   "y": -0.803,
+   "rssi": -61.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -73.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 31,
+   "x": 1.163,
+   "y": -0.753,
+   "rssi": -67.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -59.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 40,
+   "x": 1.089,
+   "y": -0.512,
+   "rssi": -69.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 41,
+   "x": 0.848,
+   "y": -0.485,
+   "rssi": -64.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 42,
+   "x": 0.591,
+   "y": -0.481,
+   "rssi": -72.5,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 47,
+   "x": 0.485,
+   "y": -0.343,
+   "rssi": -63.5,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 48,
+   "x": 0.656,
+   "y": -0.306,
+   "rssi": -68.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 49,
+   "x": 0.913,
+   "y": -0.263,
+   "rssi": -59.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 50,
+   "x": 1.156,
+   "y": -0.252,
+   "rssi": -74.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 53,
+   "x": 0.8599999999999999,
+   "y": -0.034,
+   "rssi": -83.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 54,
+   "x": 0.599,
+   "y": 0.0,
+   "rssi": -71.5,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  },
+  {
+   "waypoint_id": 59,
+   "x": 0.55,
+   "y": 0.186,
+   "rssi": -75.0,
+   "best_bssid": "48:2C:D0:79:22:EC"
+  }
+ ],
+ "GiannaAizelle": [
+  {
+   "waypoint_id": 1,
+   "x": 0.72,
+   "y": -1.6670000000000003,
+   "rssi": -33.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 2,
+   "x": 0.9120000000000001,
+   "y": -1.714,
+   "rssi": -33.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 3,
+   "x": 1.17,
+   "y": -1.7470000000000003,
+   "rssi": -33.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -37.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 8,
+   "x": 0.84,
+   "y": -1.495,
+   "rssi": -35.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 9,
+   "x": 0.589,
+   "y": -1.462,
+   "rssi": -35.5,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 12,
+   "x": 0.514,
+   "y": -1.32,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -41.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -40.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 15,
+   "x": 1.156,
+   "y": -1.261,
+   "rssi": -37.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 20,
+   "x": 1.269,
+   "y": -1.075,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 21,
+   "x": 1.072,
+   "y": -1.023,
+   "rssi": -35.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -34.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 23,
+   "x": 0.591,
+   "y": -0.9910000000000001,
+   "rssi": -40.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -37.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 29,
+   "x": 0.674,
+   "y": -0.803,
+   "rssi": -38.5,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -33.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 31,
+   "x": 1.163,
+   "y": -0.753,
+   "rssi": -43.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -41.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 40,
+   "x": 1.089,
+   "y": -0.512,
+   "rssi": -31.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 41,
+   "x": 0.848,
+   "y": -0.485,
+   "rssi": -31.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 42,
+   "x": 0.591,
+   "y": -0.481,
+   "rssi": -31.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 47,
+   "x": 0.485,
+   "y": -0.343,
+   "rssi": -37.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 48,
+   "x": 0.656,
+   "y": -0.306,
+   "rssi": -39.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 49,
+   "x": 0.913,
+   "y": -0.263,
+   "rssi": -36.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 50,
+   "x": 1.156,
+   "y": -0.252,
+   "rssi": -39.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 53,
+   "x": 0.8599999999999999,
+   "y": -0.034,
+   "rssi": -31.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 54,
+   "x": 0.599,
+   "y": 0.0,
+   "rssi": -36.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  },
+  {
+   "waypoint_id": 59,
+   "x": 0.55,
+   "y": 0.186,
+   "rssi": -40.0,
+   "best_bssid": "84:3C:99:10:78:3A"
+  }
+ ],
+ "Jaydon 2.4G": [
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -94.0,
+   "best_bssid": "F4:B7:8D:34:11:F0"
+  }
+ ],
+ "Jesuslovesyou 2.4G": [
+  {
+   "waypoint_id": 1,
+   "x": 0.72,
+   "y": -1.6670000000000003,
+   "rssi": -89.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 2,
+   "x": 0.9120000000000001,
+   "y": -1.714,
+   "rssi": -87.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -90.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -88.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 8,
+   "x": 0.84,
+   "y": -1.495,
+   "rssi": -93.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 9,
+   "x": 0.589,
+   "y": -1.462,
+   "rssi": -92.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 12,
+   "x": 0.514,
+   "y": -1.32,
+   "rssi": -95.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -89.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -89.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 15,
+   "x": 1.156,
+   "y": -1.261,
+   "rssi": -87.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 21,
+   "x": 1.072,
+   "y": -1.023,
+   "rssi": -88.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -90.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -90.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -90.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -85.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 40,
+   "x": 1.089,
+   "y": -0.512,
+   "rssi": -90.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 48,
+   "x": 0.656,
+   "y": -0.306,
+   "rssi": -86.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 49,
+   "x": 0.913,
+   "y": -0.263,
+   "rssi": -86.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 50,
+   "x": 1.156,
+   "y": -0.252,
+   "rssi": -87.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 54,
+   "x": 0.599,
+   "y": 0.0,
+   "rssi": -85.5,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  },
+  {
+   "waypoint_id": 59,
+   "x": 0.55,
+   "y": 0.186,
+   "rssi": -87.0,
+   "best_bssid": "80:F1:A8:36:4F:43"
+  }
+ ],
+ "LUHAN 2.4G": [
+  {
+   "waypoint_id": 1,
+   "x": 0.72,
+   "y": -1.6670000000000003,
+   "rssi": -86.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 2,
+   "x": 0.9120000000000001,
+   "y": -1.714,
+   "rssi": -86.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 3,
+   "x": 1.17,
+   "y": -1.7470000000000003,
+   "rssi": -86.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -89.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -86.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 8,
+   "x": 0.84,
+   "y": -1.495,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 9,
+   "x": 0.589,
+   "y": -1.462,
+   "rssi": -83.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 12,
+   "x": 0.514,
+   "y": -1.32,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -83.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -87.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 15,
+   "x": 1.156,
+   "y": -1.261,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 20,
+   "x": 1.269,
+   "y": -1.075,
+   "rssi": -88.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 21,
+   "x": 1.072,
+   "y": -1.023,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -84.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 23,
+   "x": 0.591,
+   "y": -0.9910000000000001,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -84.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 29,
+   "x": 0.674,
+   "y": -0.803,
+   "rssi": -82.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -84.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 31,
+   "x": 1.163,
+   "y": -0.753,
+   "rssi": -78.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -83.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 40,
+   "x": 1.089,
+   "y": -0.512,
+   "rssi": -89.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 41,
+   "x": 0.848,
+   "y": -0.485,
+   "rssi": -86.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 42,
+   "x": 0.591,
+   "y": -0.481,
+   "rssi": -79.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 47,
+   "x": 0.485,
+   "y": -0.343,
+   "rssi": -83.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 48,
+   "x": 0.656,
+   "y": -0.306,
+   "rssi": -84.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 49,
+   "x": 0.913,
+   "y": -0.263,
+   "rssi": -87.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 50,
+   "x": 1.156,
+   "y": -0.252,
+   "rssi": -86.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 53,
+   "x": 0.8599999999999999,
+   "y": -0.034,
+   "rssi": -86.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 54,
+   "x": 0.599,
+   "y": 0.0,
+   "rssi": -84.5,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  },
+  {
+   "waypoint_id": 59,
+   "x": 0.55,
+   "y": 0.186,
+   "rssi": -89.0,
+   "best_bssid": "10:8F:FE:1C:C6:F8"
+  }
+ ],
+ "PLDTHOMEFIBR2hReN": [
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -108.0,
+   "best_bssid": "4E:B0:87:A8:99:20"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -90.0,
+   "best_bssid": "4E:B0:87:A8:99:20"
+  },
+  {
+   "waypoint_id": 41,
+   "x": 0.848,
+   "y": -0.485,
+   "rssi": -112.0,
+   "best_bssid": "4E:B0:87:A8:99:20"
+  }
+ ],
+ "PLDTHOMEFIBRe5C7U": [
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -91.0,
+   "best_bssid": "72:46:98:28:56:D0"
+  }
+ ],
+ "Yumi 2.4G": [
+  {
+   "waypoint_id": 1,
+   "x": 0.72,
+   "y": -1.6670000000000003,
+   "rssi": -30.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 2,
+   "x": 0.9120000000000001,
+   "y": -1.714,
+   "rssi": -42.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 3,
+   "x": 1.17,
+   "y": -1.7470000000000003,
+   "rssi": -29.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -37.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -42.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 8,
+   "x": 0.84,
+   "y": -1.495,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 9,
+   "x": 0.589,
+   "y": -1.462,
+   "rssi": -45.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 12,
+   "x": 0.514,
+   "y": -1.32,
+   "rssi": -42.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 13,
+   "x": 0.668,
+   "y": -1.29,
+   "rssi": -40.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 14,
+   "x": 0.909,
+   "y": -1.268,
+   "rssi": -41.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 15,
+   "x": 1.156,
+   "y": -1.261,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 20,
+   "x": 1.269,
+   "y": -1.075,
+   "rssi": -39.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 21,
+   "x": 1.072,
+   "y": -1.023,
+   "rssi": -36.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 22,
+   "x": 0.8449999999999999,
+   "y": -0.993,
+   "rssi": -37.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 23,
+   "x": 0.591,
+   "y": -0.9910000000000001,
+   "rssi": -45.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -32.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 29,
+   "x": 0.674,
+   "y": -0.803,
+   "rssi": -36.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -36.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 31,
+   "x": 1.163,
+   "y": -0.753,
+   "rssi": -42.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -34.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 40,
+   "x": 1.089,
+   "y": -0.512,
+   "rssi": -40.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 41,
+   "x": 0.848,
+   "y": -0.485,
+   "rssi": -38.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 42,
+   "x": 0.591,
+   "y": -0.481,
+   "rssi": -46.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 47,
+   "x": 0.485,
+   "y": -0.343,
+   "rssi": -40.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 48,
+   "x": 0.656,
+   "y": -0.306,
+   "rssi": -34.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 49,
+   "x": 0.913,
+   "y": -0.263,
+   "rssi": -31.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 50,
+   "x": 1.156,
+   "y": -0.252,
+   "rssi": -45.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 53,
+   "x": 0.8599999999999999,
+   "y": -0.034,
+   "rssi": -44.5,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 54,
+   "x": 0.599,
+   "y": 0.0,
+   "rssi": -49.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  },
+  {
+   "waypoint_id": 59,
+   "x": 0.55,
+   "y": 0.186,
+   "rssi": -42.0,
+   "best_bssid": "84:3C:99:58:8D:5F"
+  }
+ ],
+ "dezz_batangas": [
+  {
+   "waypoint_id": 6,
+   "x": 1.165,
+   "y": -1.55,
+   "rssi": -95.0,
+   "best_bssid": "E4:67:1E:B6:AB:59"
+  },
+  {
+   "waypoint_id": 7,
+   "x": 1.086,
+   "y": -1.523,
+   "rssi": -89.0,
+   "best_bssid": "E4:67:1E:B6:AB:59"
+  },
+  {
+   "waypoint_id": 28,
+   "x": 0.543,
+   "y": -0.832,
+   "rssi": -95.5,
+   "best_bssid": "E4:67:1E:B6:AB:59"
+  },
+  {
+   "waypoint_id": 30,
+   "x": 0.91,
+   "y": -0.768,
+   "rssi": -92.0,
+   "best_bssid": "E4:67:1E:B6:AB:59"
+  },
+  {
+   "waypoint_id": 39,
+   "x": 1.257,
+   "y": -0.546,
+   "rssi": -89.0,
+   "best_bssid": "E4:67:1E:B6:AB:59"
+  }
+ ]
+}
